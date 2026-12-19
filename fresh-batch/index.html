@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fresh Batch · Wraps, Sandwiches, Loaded Fries &amp; Combos in Baneshwor, Kathmandu</title>
+  <meta name="description" content="Fresh Batch — Fresh Cravings. Freshly Made. Order freshly toasted chicken &amp; veg wraps, sandwiches, classic &amp; loaded fries, zinger burgers and combos in Baneshwor, Kathmandu. Delivery within 10 km &amp; 15-min self-pickup." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://freshbatch.com.np/" />
+  <meta name="theme-color" content="#1D3557" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freshbatch.com.np/" />
+  <meta property="og:site_name" content="Fresh Batch" />
+  <meta property="og:title" content="Fresh Batch · Fresh Cravings. Freshly Made." />
+  <meta property="og:description" content="Freshly made chicken &amp; veg wraps, sandwiches, classic &amp; loaded fries and combos in Baneshwor, Kathmandu. Open daily 11:00 AM – 8:00 PM." />
+  <meta property="og:image" content="https://freshbatch.com.np/images/hero-spread.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fresh Batch · Fresh Cravings. Freshly Made." />
+  <meta name="twitter:description" content="Order fresh wraps, sandwiches, loaded fries &amp; combos in Baneshwor, Kathmandu." />
+  <meta name="twitter:image" content="https://freshbatch.com.np/images/hero-spread.jpg" />
+
+  <!-- Structured Data (Local Restaurant SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FastFoodRestaurant",
+      "name": "Fresh Batch",
+      "slogan": "Fresh Cravings. Freshly Made.",
+      "url": "https://freshbatch.com.np/",
+      "image": "https://freshbatch.com.np/images/hero-spread.jpg",
+      "telephone": "+977-9846222765",
+      "email": "Freshbatchktm@gmail.com",
+      "servesCuisine": ["Wraps", "Sandwiches", "Fries", "Loaded Fries", "Burgers", "Fast Food"],
+      "priceRange": "NPR 45 - NPR 829",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Baneshwor",
+        "addressLocality": "Kathmandu",
+        "addressCountry": "NP"
+      },
+      "hasMap": "https://maps.app.goo.gl/xkBXKR8ExyNTdYwUA",
+      "paymentAccepted": "Cash, eSewa, Khalti, Fonepay, Bank Transfer, Card",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "11:00",
+          "closes": "20:00"
+        }
+      ]
+    }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231D3557'/><text x='50' y='64' font-family='Arial,sans-serif' font-weight='800' font-size='44' fill='%23FFBE0B' text-anchor='middle'>FB</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span class="strip-item">🕒 <strong id="top-hours-text">11:00 AM - 8:00 PM (Daily)</strong></span>
+      <span class="dot-sep" aria-hidden="true">•</span>
+      <span id="top-banner-text" class="strip-item">Freshly made wraps, zinger burgers, sandwiches &amp; loaded fries in Baneshwor.</span>
+      <button type="button" id="open-track-btn" class="strip-btn">Track Order →</button>
+    </div>
+  </div>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Fresh Batch Home">
+        <span class="brand-mark" aria-hidden="true">FB</span>
+        <span class="brand-text">
+          <span class="brand-name">Fresh Batch</span>
+          <span class="brand-tagline">Fresh Cravings. Freshly Made.</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#combos" class="nav-link">Combos</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="open-cart-btn" class="cart-btn" type="button" aria-label="Open shopping cart">
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-btn-label">Cart</span>
+          <span id="header-cart-count" class="cart-badge">0</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span data-nav-icon aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#combos" class="mobile-nav-link">Value Combos</a>
+        <a href="#menu" class="mobile-nav-link">Full Menu</a>
+        <a href="#about" class="mobile-nav-link">About Fresh Batch</a>
+        <a href="#contact" class="mobile-nav-link">Contact &amp; Location</a>
+        <button type="button" id="mobile-track-btn" class="mobile-nav-link mobile-nav-btn">📦 Track My Order</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Live Store Closed / Paused Banner -->
+  <div id="store-status-banner" class="store-status-banner" role="status" hidden>
+    <div class="container">
+      <strong>Kitchen Notice:</strong> <span id="store-status-message"></span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="pill pill-yellow">🔥 Baneshwor, Kathmandu</span>
+            <span class="pill pill-navy">Freshly Made to Order</span>
+          </div>
+
+          <h1>Fresh Cravings.<br /><span class="text-red">Freshly Made.</span></h1>
+
+          <p class="hero-subtitle">
+            Hot toasted chicken &amp; veg wraps, crispy sandwiches, golden classic &amp; loaded fries, zinger burgers, and value combos — crafted fresh in every batch at Fresh Batch, Baneshwor.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-red btn-lg">Order Now</a>
+            <a href="#combos" class="btn btn-navy btn-lg">Explore Combos</a>
+          </div>
+
+          <div class="hero-trust-grid">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">🛵</span>
+              <div>
+                <strong>10 km Delivery</strong>
+                <span>Within 10 km &amp; Pathao</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">🏃</span>
+              <div>
+                <strong>15-Min Pickup</strong>
+                <span>Hot &amp; ready at Baneshwor</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">💳</span>
+              <div>
+                <strong>Easy Payments</strong>
+                <span>Cash, eSewa, Khalti, Fonepay</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-contact-row">
+            <a id="hero-phone-link" href="tel:9846222765" class="contact-chip">📞 984-6222765</a>
+            <a id="hero-wa-link" href="https://wa.me/9779846222765" target="_blank" rel="noopener noreferrer" class="contact-chip">💬 WhatsApp</a>
+            <a id="hero-maps-link" href="https://maps.app.goo.gl/xkBXKR8ExyNTdYwUA" target="_blank" rel="noopener noreferrer" class="contact-chip">📍 Directions</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-card">
+            <img src="images/hero-spread.jpg" alt="Fresh Batch wraps, sandwiches, burgers and loaded fries spread" />
+            <div class="hero-floating-card">
+              <span class="floating-badge">FRESH BATCH</span>
+              <p>Every wrap toasted fresh to order · 11:00 AM – 8:00 PM daily in Baneshwor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Combos Showcase -->
+    <section id="combos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Save More Together</span>
+            <h2>Fresh Batch Combos</h2>
+          </div>
+          <p class="section-subtitle">Pair our kitchen bestsellers and save on every combo.</p>
+        </div>
+
+        <div id="combos-grid" class="combos-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Dynamic Menu Section -->
+    <section id="menu" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Order Online</span>
+            <h2>Our Full Menu</h2>
+          </div>
+          <p id="menu-sync-note" class="section-subtitle">All prices in NPR. Tap + Add to build your order.</p>
+        </div>
+
+        <div class="menu-controls" id="menu-controls">
+          <div class="controls-top">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="search"
+                id="menu-search"
+                placeholder="Search wraps, sandwiches, fries, combos..."
+                aria-label="Search menu items"
+              />
+            </div>
+
+            <div class="diet-filter" role="group" aria-label="Dietary preference">
+              <button type="button" class="diet-pill active" data-diet="all">All</button>
+              <button type="button" class="diet-pill" data-diet="veg">
+                <span class="veg-dot veg" aria-hidden="true"></span> Veg
+              </button>
+              <button type="button" class="diet-pill" data-diet="nonveg">
+                <span class="veg-dot nonveg" aria-hidden="true"></span> Non-Veg
+              </button>
+            </div>
+          </div>
+
+          <div id="category-tabs" class="category-tabs" role="tablist" aria-label="Menu categories"></div>
+        </div>
+
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <span class="section-kicker">About Fresh Batch</span>
+          <h2>Made Fresh in Every Single Batch</h2>
+          <p class="lead-copy">
+            Located in the heart of Baneshwor, Kathmandu, <strong>Fresh Batch</strong> was built around one simple promise: <em>Fresh Cravings. Freshly Made.</em>
+          </p>
+          <p class="muted-text">
+            We focus on a compact, hygiene-first kitchen and a tight, well-crafted menu so every tortilla wrap is toasted warm, every sandwich is crisp, and every box of loaded fries reaches you hot and flavorful — never sitting under a heat lamp.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-card">
+              <strong>Fresh Ingredients</strong>
+              <span>Crisp vegetables, tender spiced chicken, and house-blended sauces prepped daily.</span>
+            </div>
+            <div class="highlight-card">
+              <strong>Fast Delivery &amp; Pickup</strong>
+              <span>Delivery across Baneshwor &amp; Kathmandu (within 10 km) or quick 15-minute self-pickup.</span>
+            </div>
+            <div class="highlight-card">
+              <strong>Transparent Pricing</strong>
+              <span>Clear NPR pricing with backend-verified bills and instant order tracking.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <h3>Kitchen Hours &amp; Ordering Info</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong>Location</strong>
+                <span id="about-address-text">Baneshwor, Kathmandu, Nepal</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">🕒</span>
+              <div>
+                <strong>Opening Hours</strong>
+                <span id="about-hours-text">11:00 AM - 8:00 PM (Daily)</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">🛵</span>
+              <div>
+                <strong>Delivery Coverage</strong>
+                <span id="about-area-text">Baneshwor &amp; Kathmandu (within 10 km) + Pathao</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">📦</span>
+              <div>
+                <strong>Delivery Policy</strong>
+                <span id="about-delivery-policy">Delivery within 10 km at standard ride-sharing fare, or order via Pathao.</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon" aria-hidden="true">🏃</span>
+              <div>
+                <strong>Self-Pickup Policy</strong>
+                <span id="about-pickup-policy">Please inform us at least 15 minutes before pickup. We will notify you once freshly prepared.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Maps Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Get in Touch</span>
+            <h2>Contact &amp; Find Us in Baneshwor</h2>
+          </div>
+          <p class="section-subtitle">Questions about bulk orders, ingredients, or delivery? Reach us directly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Direct Contact</h3>
+            <p class="muted-text">For quick questions or WhatsApp inquiries, tap below. Please note that WhatsApp messages are inquiries and become confirmed orders once our kitchen confirms them (or place your order directly via checkout).</p>
+
+            <div class="contact-methods">
+              <a id="contact-phone-link" href="tel:9846222765" class="contact-method-box">
+                <span class="method-icon" aria-hidden="true">📞</span>
+                <div>
+                  <strong>Phone</strong>
+                  <span>984-6222765</span>
+                </div>
+              </a>
+
+              <a id="contact-wa-link" href="https://wa.me/9779846222765" target="_blank" rel="noopener noreferrer" class="contact-method-box">
+                <span class="method-icon" aria-hidden="true">💬</span>
+                <div>
+                  <strong>WhatsApp</strong>
+                  <span>Message Fresh Batch</span>
+                </div>
+              </a>
+
+              <a id="contact-email-link" href="mailto:Freshbatchktm@gmail.com" class="contact-method-box">
+                <span class="method-icon" aria-hidden="true">✉️</span>
+                <div>
+                  <strong>Email</strong>
+                  <span>Freshbatchktm@gmail.com</span>
+                </div>
+              </a>
+
+              <a id="contact-maps-link" href="https://maps.app.goo.gl/xkBXKR8ExyNTdYwUA" target="_blank" rel="noopener noreferrer" class="contact-method-box contact-method-highlight">
+                <span class="method-icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong>Open in Google Maps</strong>
+                  <span>Baneshwor, Kathmandu, Nepal</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-visual">
+              <div class="map-pin-badge">📍 Fresh Batch · Baneshwor, Kathmandu</div>
+              <p class="map-caption">Tap below to open our exact pin in Google Maps for turn-by-turn walking, riding, or Pathao directions.</p>
+              <a id="contact-maps-btn" href="https://maps.app.goo.gl/xkBXKR8ExyNTdYwUA" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">
+                Open Google Maps Directions →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (No admin link exposed on public site) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <span class="brand-mark" aria-hidden="true">FB</span>
+          <div>
+            <strong>Fresh Batch</strong>
+            <span>Fresh Cravings. Freshly Made.</span>
+          </div>
+        </div>
+        <p class="footer-sub">Baneshwor, Kathmandu, Nepal</p>
+      </div>
+
+      <div class="footer-links" id="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#combos">Combos</a>
+        <button type="button" id="footer-track-btn" class="footer-text-btn">Track Order</button>
+        <a id="footer-phone-link" href="tel:9846222765">984-6222765</a>
+        <a id="footer-wa-link" href="https://wa.me/9779846222765" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="footer-email-link" href="mailto:Freshbatchktm@gmail.com">Freshbatchktm@gmail.com</a>
+        <a id="footer-maps-link" href="https://maps.app.goo.gl/xkBXKR8ExyNTdYwUA" target="_blank" rel="noopener noreferrer">Google Maps</a>
+        <button type="button" id="open-policy-btn" class="footer-text-btn">Order &amp; Privacy Policy</button>
+      </div>
+
+      <div id="footer-social-links" class="footer-social"></div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="footer-year">2026</span> Fresh Batch. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Contact Button -->
+  <a
+    id="floating-wa-btn"
+    href="https://wa.me/9779846222765"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Chat with Fresh Batch on WhatsApp"
+    title="Message Fresh Batch on WhatsApp"
+  >
+    <span aria-hidden="true">💬</span>
+  </a>
+
+  <!-- Mobile Sticky Cart Bar -->
+  <div id="sticky-cart-bar" class="sticky-cart-bar" hidden>
+    <div class="sticky-cart-info">
+      <strong id="sticky-cart-summary">0 items · NPR 0</strong>
+      <span>Tap to review cart &amp; checkout</span>
+    </div>
+    <button type="button" id="sticky-cart-open" class="btn btn-yellow btn-sm">
+      View Cart →
+    </button>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="drawer-backdrop" class="backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Cart</h3>
+      <button type="button" id="close-cart-btn" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="drawer-body"></div>
+
+    <div class="drawer-footer">
+      <div class="coupon-box">
+        <div class="coupon-input-row">
+          <input type="text" id="cart-coupon-input" placeholder="Have a coupon code?" autocomplete="off" />
+          <button type="button" id="cart-apply-coupon-btn" class="btn btn-navy btn-sm">Apply</button>
+          <button type="button" id="cart-remove-coupon-btn" class="btn btn-outline btn-sm" hidden>✕</button>
+        </div>
+        <p id="cart-coupon-status" class="coupon-feedback"></p>
+      </div>
+
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">NPR 0</strong>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery</span>
+        <strong id="cart-delivery-charge">NPR 0</strong>
+      </div>
+      <div id="cart-discount-row" class="cart-summary-row discount-row" hidden>
+        <span id="cart-discount-label">Discount</span>
+        <strong id="cart-discount-amount">- NPR 0</strong>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Estimated Total</span>
+        <strong id="cart-total">NPR 0</strong>
+      </div>
+
+      <button type="button" id="proceed-checkout-btn" class="btn btn-red btn-full btn-lg" disabled>
+        Add items to checkout
+      </button>
+
+      <a id="cart-wa-inquiry-btn" href="https://wa.me/9779846222765" target="_blank" rel="noopener noreferrer" class="btn btn-wa-outline btn-full btn-sm">
+        💬 Send Cart as WhatsApp Inquiry
+      </a>
+      <small class="wa-disclaimer">WhatsApp messages are inquiries and do not auto-confirm orders until confirmed by Fresh Batch.</small>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="checkout-title">Complete Your Order</h3>
+        <button type="button" id="close-checkout-btn" class="icon-btn" aria-label="Close checkout">✕</button>
+      </div>
+
+      <form id="checkout-form" class="modal-body" novalidate>
+        <div class="form-group">
+          <span class="field-label">Fulfillment Method *</span>
+          <div class="order-type-grid">
+            <label class="choice-card" id="choice-delivery-card">
+              <input type="radio" name="fulfillmentType" value="Delivery" checked />
+              <span>
+                <strong>🛵 Delivery</strong>
+                <small>Baneshwor &amp; within 10 km</small>
+              </span>
+            </label>
+            <label class="choice-card" id="choice-pickup-card">
+              <input type="radio" name="fulfillmentType" value="Pickup" />
+              <span>
+                <strong>🏃 Self-Pickup</strong>
+                <small>Free · Ready in 15 mins</small>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div id="pickup-notice-box" class="notice-banner" hidden></div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="co-name">Full Name *</label>
+            <input type="text" id="co-name" placeholder="e.g. Sita Gurung" required />
+          </div>
+          <div class="form-group">
+            <label for="co-phone">Mobile / WhatsApp Number *</label>
+            <input type="tel" id="co-phone" placeholder="98XXXXXXXX" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="co-email">Email (optional — for order receipt)</label>
+          <input type="email" id="co-email" placeholder="you@example.com" />
+        </div>
+
+        <div class="form-group" id="co-address-group">
+          <label for="co-address">Delivery Address *</label>
+          <input type="text" id="co-address" placeholder="House/Apartment, Street, Tole (e.g. Mid Baneshwor)" required />
+        </div>
+
+        <div class="form-group">
+          <label for="co-landmark" id="co-landmark-label">Nearest Landmark (Baneshwor / Kathmandu)</label>
+          <input type="text" id="co-landmark" placeholder="e.g. Near Eyeplex Mall, Mid Baneshwor" />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="co-payment">Payment Method *</label>
+            <select id="co-payment" required></select>
+          </div>
+          <div class="form-group">
+            <label for="co-spice">Spice Preference</label>
+            <select id="co-spice">
+              <option value="Regular">Regular</option>
+              <option value="Mild">Mild</option>
+              <option value="Spicy">Spicy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="co-notes">Order Notes (optional)</label>
+          <textarea id="co-notes" rows="2" placeholder="e.g. No mayo, extra peri peri, call on arrival..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="co-coupon-input">Coupon Code (optional)</label>
+          <div class="coupon-input-row">
+            <input type="text" id="co-coupon-input" placeholder="Enter coupon code" autocomplete="off" />
+            <button type="button" id="co-apply-coupon-btn" class="btn btn-navy btn-sm">Apply</button>
+            <button type="button" id="co-remove-coupon-btn" class="btn btn-outline btn-sm">Clear</button>
+          </div>
+          <p id="co-coupon-status" class="coupon-feedback"></p>
+        </div>
+
+        <div class="checkout-summary-box">
+          <div id="co-items-summary" class="co-items-summary"></div>
+          <div class="cart-summary-row">
+            <span>Subtotal</span>
+            <strong id="co-subtotal">NPR 0</strong>
+          </div>
+          <div class="cart-summary-row">
+            <span>Delivery</span>
+            <strong id="co-delivery">NPR 0</strong>
+          </div>
+          <div id="co-discount-row" class="cart-summary-row discount-row" hidden>
+            <span id="co-discount-label">Discount</span>
+            <strong id="co-discount">- NPR 0</strong>
+          </div>
+          <div class="cart-summary-row total-row">
+            <span>Total</span>
+            <strong id="co-total">NPR 0</strong>
+          </div>
+          <small id="co-delivery-note" class="muted-small"></small>
+        </div>
+
+        <p id="co-error" class="field-error" hidden></p>
+
+        <button type="submit" id="co-submit-btn" class="btn btn-red btn-full btn-lg">
+          Place Order
+        </button>
+      </form>
+
+      <!-- Order Confirmed View (Displayed ONLY after backend DB save succeeds) -->
+      <div id="checkout-success-view" class="modal-body success-view" hidden>
+        <div class="success-icon" aria-hidden="true">✅</div>
+        <h4>Order Confirmed!</h4>
+        <div class="order-id-pill">Order ID: <strong id="confirmed-order-id"></strong></div>
+        <p id="confirmed-message" class="muted-text"></p>
+
+        <div id="confirmed-summary" class="confirmed-summary"></div>
+
+        <div class="success-actions">
+          <button type="button" id="confirmed-track-btn" class="btn btn-navy btn-full">
+            📦 Track This Order
+          </button>
+          <a id="confirmed-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa-outline btn-full">
+            💬 Send Saved Order Summary on WhatsApp
+          </a>
+          <button type="button" id="done-order-btn" class="btn btn-outline btn-full">
+            Back to Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div id="track-order-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="track-title" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="track-title">Track Your Order</h3>
+        <button type="button" id="close-track-btn" class="icon-btn" aria-label="Close order tracker">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="track-order-form" novalidate>
+          <div class="form-group">
+            <label for="track-order-id">Order ID *</label>
+            <input type="text" id="track-order-id" placeholder="e.g. FB-20261217-4821" required />
+          </div>
+          <div class="form-group">
+            <label for="track-phone">Phone Number Used on Order *</label>
+            <input type="tel" id="track-phone" placeholder="98XXXXXXXX" required />
+          </div>
+          <p id="track-error" class="field-error" hidden></p>
+          <button type="submit" id="track-submit-btn" class="btn btn-navy btn-full">Track Order</button>
+        </form>
+        <div id="track-result" class="track-result" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order & Privacy Policy Modal -->
+  <div id="policy-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="policy-title" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="policy-title">Order &amp; Privacy Policy</h3>
+        <button type="button" id="close-policy-btn" class="icon-btn" aria-label="Close policy">✕</button>
+      </div>
+      <div class="modal-body policy-body">
+        <p><strong>Ordering &amp; Pricing:</strong> All orders placed through our website are priced and verified directly against our kitchen menu at the time of ordering.</p>
+        <p><strong>Delivery &amp; Pickup:</strong> Delivery covers Baneshwor and Kathmandu within 10 km (ride-sharing delivery fare applies unless otherwise stated). Self-pickup orders require 15 minutes advance notice.</p>
+        <p><strong>WhatsApp Inquiries:</strong> Messages sent via WhatsApp are treated as inquiries until confirmed by our kitchen or submitted through website checkout.</p>
+        <p><strong>Privacy:</strong> Your name, phone number, email, and delivery address are used strictly to prepare, confirm, and deliver your Fresh Batch order.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

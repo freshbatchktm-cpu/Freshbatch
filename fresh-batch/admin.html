@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Fresh Batch · Owner Admin Dashboard</title>
+  <meta name="theme-color" content="#1D3557" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231D3557'/><text x='50' y='64' font-family='Arial,sans-serif' font-weight='800' font-size='44' fill='%23FFBE0B' text-anchor='middle'>FB</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Secure Owner Sign-In Screen -->
+  <section id="auth-login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">FB</span>
+        <div>
+          <h1>Fresh Batch</h1>
+          <p>Owner Operations Dashboard</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username">Owner Username</label>
+          <input type="text" id="login-username" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </div>
+        <p id="login-error" class="field-error" hidden></p>
+        <button type="submit" id="login-submit-btn" class="btn btn-red btn-full btn-lg">
+          Sign In to Dashboard
+        </button>
+      </form>
+
+      <p class="login-note">
+        Server-side authenticated session (HttpOnly cookie). Sessions expire automatically after inactivity.
+      </p>
+    </div>
+  </section>
+
+  <!-- Authenticated Admin Dashboard Shell -->
+  <div id="admin-app-shell" class="admin-shell" hidden>
+    <aside class="admin-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">FB</span>
+        <div>
+          <strong>Fresh Batch</strong>
+          <span>Baneshwor Kitchen</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="admin-nav-btn active" data-tab="overview">📊 Overview</button>
+        <button type="button" class="admin-nav-btn" data-tab="orders">📦 Orders &amp; Payments</button>
+        <button type="button" class="admin-nav-btn" data-tab="products">🌯 Menu &amp; Photos</button>
+        <button type="button" class="admin-nav-btn" data-tab="coupons">🏷️ Coupons</button>
+        <button type="button" class="admin-nav-btn" data-tab="settings">⚙️ Settings &amp; Logs</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="owner-pill">
+          <span>Signed in as</span>
+          <strong id="owner-username-label">owner</strong>
+        </div>
+        <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm btn-full">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <h2 id="admin-page-title">Dashboard Overview</h2>
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          View Live Storefront ↗
+        </a>
+      </header>
+
+      <main class="admin-content">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="admin-tab-panel" data-panel="overview">
+          <div class="kpi-grid">
+            <div class="kpi-card accent-yellow">
+              <span>Today's Orders</span>
+              <strong id="kpi-today-orders">0</strong>
+              <small id="kpi-today-date">Today</small>
+            </div>
+            <div class="kpi-card accent-red">
+              <span>Today's Sales</span>
+              <strong id="kpi-today-sales">NPR 0</strong>
+              <small>Excludes cancelled</small>
+            </div>
+            <div class="kpi-card accent-navy">
+              <span>Active Kitchen Orders</span>
+              <strong id="kpi-active-orders">0</strong>
+              <small>New through Out for Delivery</small>
+            </div>
+            <div class="kpi-card">
+              <span>Unpaid Orders</span>
+              <strong id="kpi-unpaid-orders">0</strong>
+              <small>Unpaid / Partially Paid</small>
+            </div>
+            <div class="kpi-card">
+              <span>All-Time Orders</span>
+              <strong id="kpi-total-orders">0</strong>
+              <small id="kpi-total-sales">NPR 0 total sales</small>
+            </div>
+            <div class="kpi-card">
+              <span>Catalog &amp; Coupons</span>
+              <strong id="kpi-products">0 / 0</strong>
+              <small>Active coupons: <b id="kpi-coupons">0</b></small>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Instant Kitchen Controls</h3>
+              <span class="muted-small">Changes apply immediately to Google Sheets &amp; the live storefront.</span>
+            </div>
+            <div class="quick-toggles">
+              <button type="button" id="toggle-store-open" class="toggle-pill on">Store Open</button>
+              <button type="button" id="toggle-online-ordering" class="toggle-pill on">Online Ordering ON</button>
+              <button type="button" id="toggle-delivery" class="toggle-pill on">Delivery ON</button>
+              <button type="button" id="toggle-pickup" class="toggle-pill on">Pickup ON</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Recent Orders</h3>
+              <button type="button" class="btn-mini" id="goto-orders-btn" onclick="window.FBAdmin.switchTab('orders')">View All Orders →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: ORDERS & PAYMENTS -->
+        <section class="admin-tab-panel" data-panel="orders" hidden>
+          <div class="panel-card">
+            <div class="toolbar-row">
+              <input type="search" id="orders-search" class="toolbar-input" placeholder="Search Order ID, name, phone, address, coupon..." />
+              <select id="orders-status-filter" class="toolbar-select">
+                <option value="All">All Order Statuses</option>
+                <option value="New">New</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Ready">Ready</option>
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <select id="orders-payment-filter" class="toolbar-select">
+                <option value="All">All Payment Statuses</option>
+                <option value="Unpaid">Unpaid</option>
+                <option value="Partially Paid">Partially Paid</option>
+                <option value="Paid">Paid</option>
+                <option value="Refunded">Refunded</option>
+              </select>
+              <button type="button" id="orders-refresh-btn" class="btn btn-navy btn-sm">Refresh</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Fulfillment</th>
+                    <th>Items</th>
+                    <th>Total / Method</th>
+                    <th>Order Status</th>
+                    <th>Payment</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PRODUCTS & CATEGORIES -->
+        <section class="admin-tab-panel" data-panel="products" hidden>
+          <div class="panel-card">
+            <div class="toolbar-row">
+              <input type="search" id="products-search" class="toolbar-input" placeholder="Search products by name, SKU, category..." />
+              <select id="products-category-filter" class="toolbar-select">
+                <option value="All">All Categories</option>
+              </select>
+              <button type="button" id="add-product-btn" class="btn btn-red btn-sm">+ Add Product</button>
+              <button type="button" id="add-category-btn" class="btn btn-outline btn-sm">+ Add Category</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Diet</th>
+                    <th>Price</th>
+                    <th>Availability</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <h3>Menu Categories</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="categories-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: COUPONS -->
+        <section class="admin-tab-panel" data-panel="coupons" hidden>
+          <div class="panel-card">
+            <div class="toolbar-row">
+              <p class="muted-text" style="flex:1;">Create percentage or fixed-amount coupon codes with minimum order values, max caps, date windows, and usage limits.</p>
+              <button type="button" id="add-coupon-btn" class="btn btn-red btn-sm">+ New Coupon</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Discount</th>
+                    <th>Min Order</th>
+                    <th>Valid Window</th>
+                    <th>Used / Limit</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="coupons-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SETTINGS, ACTIVITY LOG & SECURITY -->
+        <section class="admin-tab-panel" data-panel="settings" hidden>
+          <div class="settings-grid">
+            <div class="panel-card">
+              <div class="panel-head">
+                <h3>Business &amp; Store Settings</h3>
+              </div>
+              <form id="settings-form">
+                <div id="settings-form-fields" class="settings-fields-grid"></div>
+                <button type="submit" class="btn btn-red btn-lg" style="margin-top:14px;">
+                  Save All Settings
+                </button>
+              </form>
+            </div>
+
+            <div class="settings-side">
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3>Change Owner Password</h3>
+                </div>
+                <form id="change-password-form">
+                  <div class="form-group">
+                    <label for="pw-current">Current Password</label>
+                    <input type="password" id="pw-current" autocomplete="current-password" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="pw-new">New Password (min 10 characters)</label>
+                    <input type="password" id="pw-new" autocomplete="new-password" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="pw-confirm">Confirm New Password</label>
+                    <input type="password" id="pw-confirm" autocomplete="new-password" required />
+                  </div>
+                  <p id="pw-msg" class="field-error" hidden></p>
+                  <button type="submit" class="btn btn-navy btn-sm btn-full">Update Password</button>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-head">
+                  <h3>Recent Activity Log</h3>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table compact-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Actor</th>
+                        <th>Action</th>
+                        <th>Entity</th>
+                        <th>Details</th>
+                      </tr>
+                    </thead>
+                    <tbody id="activity-log-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: ORDER DETAIL & PAYMENT -->
+  <div id="order-detail-modal" class="modal" hidden>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3>Order Management</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div id="order-detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PRODUCT & DRIVE IMAGE UPLOAD -->
+  <div id="product-modal" class="modal" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Add / Edit Product</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <form id="product-form" class="modal-body">
+        <input type="hidden" id="prod-id" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prod-name">Product Name *</label>
+            <input type="text" id="prod-name" required />
+          </div>
+          <div class="form-group">
+            <label for="prod-category-id">Category *</label>
+            <select id="prod-category-id" required></select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="prod-price">Price (NPR) *</label>
+            <input type="number" id="prod-price" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="prod-original-price">Original Price (optional)</label>
+            <input type="number" id="prod-original-price" min="0" step="1" placeholder="For Combos" />
+          </div>
+          <div class="form-group">
+            <label for="prod-order">Display Order</label>
+            <input type="number" id="prod-order" min="1" step="1" value="10" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-description">Description</label>
+          <textarea id="prod-description" rows="2"></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prod-badge">Badge (optional)</label>
+            <input type="text" id="prod-badge" placeholder="Bestseller, Spicy, Chef's Pick" />
+          </div>
+          <div class="form-group">
+            <label for="prod-sku">SKU (optional)</label>
+            <input type="text" id="prod-sku" placeholder="FB-CW-01" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-image-file">Upload / Replace Food Photo (JPEG, PNG, WebP · max 5 MB)</label>
+          <input type="file" id="prod-image-file" accept="image/jpeg,image/png,image/webp" />
+          <p id="prod-upload-status" class="coupon-feedback"></p>
+          <img id="prod-image-preview" class="upload-preview" alt="Product preview" hidden />
+        </div>
+
+        <div class="form-group">
+          <label for="prod-image-url">Image URL (auto-filled on upload, or paste custom URL)</label>
+          <input type="url" id="prod-image-url" placeholder="https://..." />
+        </div>
+
+        <div class="checkbox-row">
+          <label><input type="checkbox" id="prod-is-veg" /> Vegetarian</label>
+          <label><input type="checkbox" id="prod-available" checked /> Available</label>
+          <label><input type="checkbox" id="prod-featured" /> Featured</label>
+        </div>
+
+        <button type="submit" class="btn btn-red btn-full btn-lg" style="margin-top:12px;">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CATEGORY -->
+  <div id="category-modal" class="modal" hidden>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="category-modal-title">Add / Edit Category</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <form id="category-form" class="modal-body">
+        <input type="hidden" id="cat-id" />
+        <div class="form-group">
+          <label for="cat-name">Category Name *</label>
+          <input type="text" id="cat-name" required />
+        </div>
+        <div class="form-group">
+          <label for="cat-description">Description</label>
+          <textarea id="cat-description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="cat-order">Display Order</label>
+          <input type="number" id="cat-order" min="1" value="1" />
+        </div>
+        <label class="inline-check"><input type="checkbox" id="cat-active" checked /> Active on storefront</label>
+        <button type="submit" class="btn btn-red btn-full btn-lg" style="margin-top:14px;">Save Category</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT COUPON -->
+  <div id="coupon-modal" class="modal" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="coupon-modal-title">Create / Edit Coupon</h3>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <form id="coupon-form" class="modal-body">
+        <input type="hidden" id="cpn-id" />
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cpn-code">Coupon Code *</label>
+            <input type="text" id="cpn-code" placeholder="e.g. FRESH15" required style="text-transform:uppercase;" />
+          </div>
+          <div class="form-group">
+            <label for="cpn-type">Discount Type *</label>
+            <select id="cpn-type">
+              <option value="PERCENTAGE">Percentage (%)</option>
+              <option value="FIXED">Fixed Amount (NPR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cpn-description">Description</label>
+          <input type="text" id="cpn-description" placeholder="e.g. 15% off orders above NPR 500" />
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="cpn-value">Discount Value *</label>
+            <input type="number" id="cpn-value" min="1" step="1" required />
+          </div>
+          <div class="form-group">
+            <label for="cpn-min-order">Min Order (NPR)</label>
+            <input type="number" id="cpn-min-order" min="0" step="1" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="cpn-max-discount">Max Cap (NPR, 0=none)</label>
+            <input type="number" id="cpn-max-discount" min="0" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="cpn-start-date">Start Date</label>
+            <input type="date" id="cpn-start-date" />
+          </div>
+          <div class="form-group">
+            <label for="cpn-expiry-date">Expiry Date</label>
+            <input type="date" id="cpn-expiry-date" />
+          </div>
+          <div class="form-group">
+            <label for="cpn-usage-limit">Usage Limit (0=∞)</label>
+            <input type="number" id="cpn-usage-limit" min="0" step="1" value="0" />
+          </div>
+        </div>
+
+        <label class="inline-check"><input type="checkbox" id="cpn-active" checked /> Coupon Active</label>
+        <button type="submit" class="btn btn-red btn-full btn-lg" style="margin-top:14px;">Save Coupon</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="toast" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
