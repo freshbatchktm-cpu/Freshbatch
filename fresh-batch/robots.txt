@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
 
-Sitemap: https://freshbatch.com.np/sitemap.xml
+Sitemap: https://www.freshbatch.com.np/sitemap.xml
