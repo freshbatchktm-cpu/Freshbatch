@@ -8,7 +8,7 @@
 window.FB_CONFIG = {
   brandName: "Fresh Batch",
   tagline: "Fresh Cravings. Freshly Made.",
-  domain: "https://freshbatch.com.np",
+  domain: "https://www.freshbatch.com.np",
   apiEndpoint: "/api/gas",
 
   orderStatuses: [
